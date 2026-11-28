@@ -200,7 +200,7 @@ class _AMDataChecker:
             self.amdata._main_parsers[ self.amdata._pre_keylist]
         )
 
-        if self.amdata._pre_keylist in  self.amdata._main_alts:
+        if self.amdata._pre_keylist in self.amdata._main_alts:
             self.amdata._current_alts =  self.amdata._main_alts[
                  self.amdata._pre_keylist
             ][TAG_ALTERNATIVES]

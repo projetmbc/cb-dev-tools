@@ -1,13 +1,9 @@
-exit()
-
 #!/usr/bin/env python3
 
 # Needed extra imports.
 
 from aboutmeta.core.errors import *
 from aboutmeta.amdata      import *
-
-from aboutmeta.specs.block.__ALL_BLOCKS__ import ALL_BLOCKS
 
 import pytest
 
@@ -19,10 +15,31 @@ import pytest
 THIS_DIR          = Path(__file__).parent
 CONTRIB_TESTS_DIR = THIS_DIR / 'contribs'
 
-TAG_OK = 'ok'
-TAG_KO = 'ko'
 
-GLOB_ABOUT_SEARCH = '*/*about.yaml'
+# ------------------ #
+# -- GOOD PARSING -- #
+# ------------------ #
+
+def test_yaml_data_parsing() -> None:
+    for tdir in sorted(CONTRIB_TESTS_DIR.glob('*')):
+        if not tdir.is_dir():
+            continue
+
+        print(tdir.name)
+
+        for tfile in sorted(tdir.glob('*.yaml')):
+            print(tfile.name)
+
+
+
+
+
+test_yaml_data_parsing()
+
+
+
+
+exit()
 
 
 # --------------------- #

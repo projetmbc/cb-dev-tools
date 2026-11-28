@@ -1,34 +1,40 @@
-**Example 4.** Testing `Python` dictionaries requires using the special key `_dict`, which expects a list of `YAML` dictionaries using the special keys `_key` and `_val`, as shown in the example below.
+**Example 4.** The following tests apply to list items via `_elt-<nb>`, where `<nb>` is the position of the item being tested. Also note the special key `_list` used to test a full `Python` list (here, the `surnames` attribute is a list of given names stored as strings).
 
 
-<!-- BLOCK TESTS - ATOC - PATTERNS - START -->
+<!-- BLOCK TESTS - PROJECT - AUTHORS - START -->
 
 ~~~yaml
-# 'tests/data/atoc/patterns.yaml' file (2026-11-26).
+# 'tests/data/project/authors.yaml' file (2026-11-22).
 
-- g: unit/tests/*.yaml
-- rr: unit/tests/[^/]+\.yaml
+authors:
+  - Mr, Nobody
+  - Jean, Louis, Krivine [jl-krivine@compile.brain]
+  - Torvalds (Sacred Kernels Department)
 
 ---
 
-_elt-1:
-  _dict:
-    - _key:
-        _str: glob
-      _val:
-        _str: unit/tests/*.yaml
+authors:
+  _elt-1:
+    _attr:
+      surname:
+        _str: Nobody
 
-_elt-2:
-  _dict:
-    - _key:
-        _str: r-regex
-      _val:
-        _attr:
-          pattern:
-            _str: unit/tests/[^/]+\.yaml
+  _elt-2:
+    _attr:
+      firstnames:
+        _list:
+          - _str: Jean
+          - _str: Louis
+      email:
+        _str: jl-krivine@compile.brain
+
+  _elt-3:
+    _attr:
+      affiliation:
+        _str: Sacred Kernels Department
 ~~~
 
-<!-- BLOCK TESTS - ATOC - PATTERNS - END -->
+<!-- BLOCK TESTS - PROJECT - AUTHORS - END -->
 
 
-> ***IMPORTANT.*** *Note that using a list lets you reuse the special keys `_key` and `_val` multiple times if needed.*
+> ***IMPORTANT.*** *To make the block specification more accessible, we are targeting a broad audience. This explains why list indexing starts at 1 rather than 0, as is the case in most programming languages.*

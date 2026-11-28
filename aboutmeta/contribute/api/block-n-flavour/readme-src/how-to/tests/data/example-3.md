@@ -1,40 +1,26 @@
-**Example 3.** The following tests apply to list items via `_elt-<nb>`, where `<nb>` is the position of the item being tested. Also note the special key `_list` used to test a full `Python` list (here, the `surnames` attribute is a list of given names stored as strings).
+**Example 3.** Here, the tested key paths are less trivial, yet still straightforward to manage since they simply mirror the data structure once the special keys are omitted.
 
-
-<!-- BLOCK TESTS - PROJECT - AUTHORS - START -->
+<!-- BLOCK TESTS - PROJECT - LICENSES - START -->
 
 ~~~yaml
-# 'tests/data/project/authors.yaml' file (2026-11-22).
+# 'tests/data/project/licenses.yaml' file (2026-11-22).
 
-authors:
-  - Mr, Nobody
-  - Jean, Louis, Krivine [jl-krivine@compile.brain]
-  - Torvalds (Sacred Kernels Department)
+licenses:
+  code: gpl 3.0 only
+  manual: cc by nc 4.0
 
 ---
 
-authors:
-  _elt-1:
+licenses:
+  code:
     _attr:
-      surname:
-        _str: Nobody
+      spdx_id:
+        _str: GPL-3.0-only
 
-  _elt-2:
+  manual:
     _attr:
-      firstnames:
-        _list:
-          - _str: Jean
-          - _str: Louis
-      email:
-        _str: jl-krivine@compile.brain
-
-  _elt-3:
-    _attr:
-      affiliation:
-        _str: Sacred Kernels Department
+      name:
+        _str: Creative Commons Attribution Non Commercial 4.0 International
 ~~~
 
-<!-- BLOCK TESTS - PROJECT - AUTHORS - END -->
-
-
-> ***IMPORTANT.*** *To make the block specification more accessible, we are targeting a broad audience. This explains why list indexing starts at 1 rather than 0, as is the case in most programming languages.*
+<!-- BLOCK TESTS - PROJECT - LICENSES - END -->

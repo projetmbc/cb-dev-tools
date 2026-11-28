@@ -44,6 +44,9 @@ CONTRIB_TESTS_DIR = CONTRIB_DIR / 'tests' / KIND
 TESTS_DIR = PROJECT_DIR / 'tests' / 'api' / f'{NUM_TESTS:02}-{CONTEXT}-{KIND}' / 'contribs'
 
 
+MANDATORY_FILE = '__mandatory__.yaml'
+
+
 # ------------------ #
 # -- CONSTANTS #2 -- #
 # ------------------ #
@@ -304,12 +307,33 @@ for folder, contribs in get_accepted_paths(
         ]:
             _(unit_test_data)
 
+        pretext = ''
+
+        if (contrib_test_data / MANDATORY_FILE).is_file():
+            content = (contrib_test_data / MANDATORY_FILE).read_text()
+            content = content.strip()
+
+            pretext = f'''
+# MANDATORY UNTESTED DATA - START
+{content}
+# MANDATORY UNTESTED DATA - END
+            '''.strip()
+
         for yfile in sorted(
             contrib_test_data.glob('*.yaml')
         ):
+            if yfile.name == MANDATORY_FILE:
+                continue
+
             validate_test_file(yfile)
+
+            content = f'''
+{pretext}
+
+{yfile.read_text()}
+            '''.strip() + '\n'
 
             create_update_file(
                 file    = unit_test_data / yfile.name,
-                content = yfile.read_text(),
+                content = content,
             )
