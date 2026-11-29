@@ -1,5 +1,4 @@
-**Example 4.** The following tests apply to list items via `_elt-<nb>`, where `<nb>` is the position of the item being tested. Also note the special key `_list` used to test a full `Python` list (here, the `surnames` attribute is a list of given names stored as strings).
-
+**Example 4.** The following tests apply to list items via `_elt-<nb>`, where `<nb>` is the position of the item being tested. Also note the special key `_list` used to test a full `Python` list (here, the `surnames` attribute is a list of given names stored as `Python` strings).
 
 <!-- BLOCK TESTS - PROJECT - AUTHORS - START -->
 

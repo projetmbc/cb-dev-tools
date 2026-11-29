@@ -1,6 +1,6 @@
 **Memo.** To specify a `YAML` value, use the initial structure paired, if needed, with the following special key.
 
-  * `_elt-<nb>` tests the item at position `<nb>` in a list (the first position is 1, not 0).
+  * `_elt-<nb>` refers to the `<nb>`-th item in a list, starting at 1 rather than 0.
 
 
 To access a `Python` property, you must use one of the following special keys.
