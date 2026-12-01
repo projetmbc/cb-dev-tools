@@ -39,7 +39,7 @@ test_yaml_data_parsing()
 
 
 
-exit()
+# exit()
 
 
 # --------------------- #

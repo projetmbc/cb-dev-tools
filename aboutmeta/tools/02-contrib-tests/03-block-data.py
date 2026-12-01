@@ -314,9 +314,12 @@ for folder, contribs in get_accepted_paths(
             content = content.strip()
 
             pretext = f'''
-# MANDATORY UNTESTED DATA - START
+# MANDATORY UNTESTED DATA
 {content}
-# MANDATORY UNTESTED DATA - END
+
+---
+
+# TESTED DATA
             '''.strip()
 
         for yfile in sorted(
