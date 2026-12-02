@@ -307,13 +307,13 @@ for folder, contribs in get_accepted_paths(
         ]:
             _(unit_test_data)
 
-        pretext = ''
+        untested = ''
 
         if (contrib_test_data / MANDATORY_FILE).is_file():
             content = (contrib_test_data / MANDATORY_FILE).read_text()
             content = content.strip()
 
-            pretext = f'''
+            untested = f'''
 # MANDATORY UNTESTED DATA
 {content}
 
@@ -331,8 +331,7 @@ for folder, contribs in get_accepted_paths(
             validate_test_file(yfile)
 
             content = f'''
-{pretext}
-
+{untested}
 {yfile.read_text()}
             '''.strip() + '\n'
 
