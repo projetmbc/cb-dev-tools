@@ -44,14 +44,10 @@ for n in [
 # ----------- #
 
 def validate_one_val(
-    pydata: object,
-    specs : dict
+    pydata  : object,
+    specs   : dict,
+    data_ref: str
 ):
-    print('---')
-    print(f'{pydata = }')
-    print()
-    print(f'{specs=}')
-
     for what, subspecs in specs.items():
 # YAML list element.
         match = PATTERN_YAML_ELT.match(what)
@@ -60,15 +56,17 @@ def validate_one_val(
             i = int(match.group('nat')) - 1
 
             validate_one_val(
-                pydata = pydata[i],
-                specs  = subspecs,
+                pydata   = pydata[i],
+                specs    = subspecs,
+                data_ref = data_ref
             )
 
             continue
 
 # Testing string value.
         if what == TAG_STR_TESTED:
-            assert str(pydata) == subspecs
+            assert str(pydata) == subspecs, \
+                   f'{data_ref} [{what}]'
 
             continue
 
@@ -79,8 +77,9 @@ def validate_one_val(
                 specs[TAG_LIST_TESTED]
             ):
                 validate_one_val(
-                    pydata = pdt,
-                    specs  = spcs
+                    pydata   = pdt,
+                    specs    = spcs,
+                    data_ref = data_ref
                 )
 
             continue
@@ -89,8 +88,9 @@ def validate_one_val(
         if what == TAG_ATTR_TESTED:
             for attrname in subspecs:
                 validate_one_val(
-                    pydata = getattr(pydata, attrname),
-                    specs  = subspecs[attrname],
+                    pydata   = getattr(pydata, attrname),
+                    specs    = subspecs[attrname],
+                    data_ref = data_ref
                 )
 
             continue
@@ -102,22 +102,25 @@ def validate_one_val(
 
 
 def validate_keypath(
-    keypath: list[str],
-    pydata : object,
-    tests  : dict
+    keypath : list[str],
+    pydata  : object,
+    tests   : dict,
+    data_ref: str
 ):
 # We have not a dict.
     if not isinstance(pydata, benedict):
         validate_one_val(
-            pydata = pydata,
-            specs  = tests
+            pydata   = pydata,
+            specs    = tests,
+            data_ref = data_ref
         )
 
 # We have not a sub dict.
     elif not isinstance(pydata[keypath], benedict):
         validate_one_val(
-            pydata = pydata[keypath],
-            specs  = tests[keypath]
+            pydata   = pydata[keypath],
+            specs    = tests[keypath],
+            data_ref = data_ref
         )
 
 # We have a dict.
@@ -125,8 +128,9 @@ def validate_keypath(
         for k, v in pydata[keypath].items():
             if k[0] == '_':
                 validate_one_val(
-                    pydata = pydata[keypath],
-                    specs  = tests[keypath]
+                    pydata   = pydata[keypath],
+                    specs    = tests[keypath],
+                    data_ref = data_ref
                 )
 
 
@@ -134,19 +138,20 @@ def validate_keypath(
                 keypath.append(k)
 
                 validate_keypath(
-                    keypath = keypath,
-                    pydata  = pydata,
-                    tests   = tests
+                    keypath  = keypath,
+                    pydata   = pydata,
+                    tests    = tests,
+                    data_ref = data_ref
                 )
 
-                keypath.pop(k)
+                keypath.pop(-1)
 
 
 def validate(
-    flavour: str,
-    data   : list | dict,
-    tests  : dict,
-    parse  : bool = True
+    flavour : str,
+    data    : list | dict,
+    tests   : dict,
+    data_ref: str,
 ):
 # We will work with keypaths.
     tests = benedict(tests)
@@ -179,16 +184,18 @@ def validate(
 # Keypath.
         if key[0] != '_':
             validate_keypath(
-                keypath = [key],
-                pydata  = data_parsed,
-                tests   = tests
+                keypath  = [key],
+                pydata   = data_parsed,
+                tests    = tests,
+                data_ref = data_ref
             )
 
 # No keypath.
         else:
             validate_one_val(
-                pydata = data_parsed,
-                specs  = tests,
+                pydata   = data_parsed,
+                specs    = tests,
+                data_ref = data_ref
             )
 
 
@@ -205,7 +212,9 @@ def test_yaml_data_parsing() -> None:
             continue
 
         for tfile in sorted(tdir.glob('*.yaml')):
-            print(f'\n\n### {tfile.parent.name}/{tfile.name} ###\n')
+            data_ref = (
+                f'{tfile.parent.name}/{tfile.name}'
+            )
 # Let's normalize the data tested.
             mandatory, data, tests = list(
                 safe_load_all(tfile.read_text())
@@ -232,10 +241,8 @@ def test_yaml_data_parsing() -> None:
 
 # Let's do the tests.
             validate(
-                flavour = tdir.name,
-                data    = data,
-                tests   = tests
+                flavour  = tdir.name,
+                data     = data,
+                tests    = tests,
+                data_ref = data_ref
             )
-
-
-test_yaml_data_parsing()

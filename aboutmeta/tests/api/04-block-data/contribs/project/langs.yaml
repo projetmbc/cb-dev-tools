@@ -22,4 +22,7 @@ langs:
   manual:
     _attr:
       name:
-        _str: Belgian French
+        _str: French
+
+      territory:
+        _str: Belgium
