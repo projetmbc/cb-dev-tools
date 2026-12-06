@@ -6,6 +6,14 @@
 ==
 
 --------
+:update:
+--------
+
+[[:tech:]]
+Safe \yaml load: a custom loader treats all scalar values as strings, ensuring safe handling of ''AMData''.
+
+
+--------
 :fordev:
 --------
 

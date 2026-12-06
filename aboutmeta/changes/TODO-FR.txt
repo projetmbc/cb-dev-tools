@@ -5,28 +5,12 @@ aboutmeta - TODO
 
 > ---------------------------- <
 
+auto-doc
 
-amdtata : safe load à ajouter (cf les tests unitaires)
+    --> un fichir yaml associe un fichier, un identifiant (cf ID -START et ID - END) et une xtraction de code : pour cas ou extraction partielle, on passe via des regexs
 
 
 > ---------------------------- <
-
---------
-:update:
---------
-
-[[:doc:]]      ?????
-??? The main \readme file only provides a short overview of the \proj, focusing its examples on digital project management.
-
-??? The technical \docs are automatically converted into \readme.
-
-
------
-:new:
------
-
-[[:doc:]]      ?????
-The \docs and manual can be easily translated in the path::''contrib/translate'' folder.
 
 
 --------
@@ -37,25 +21,28 @@ The \docs and manual can be easily translated in the path::''contrib/translate''
 ????   Full \docs and \readme files: the \contrib \docs are now automatically integrated (this avoids \doc overhead when updating a \contrib). This implies precise \doc in all \contribs.
 
 
+--------
+:update:
+--------
+
+[[:doc:]]      ?????
+??? The main \readme file only provides a short overview of the \proj, focusing its examples on a fictive digital project management.
+
+
+-----
+:new:
+-----
+
+[[:doc:]]      ?????
+??? The \docs and manual can be easily translated in the path::''contrib/translate'' folder.
+
+
 
 > ---------------------------- <
 
 unit tests locaux
 
-    --> integration du nouveau syst de teste des block : struct + Data
-
     --> README de tests des block data : les exemples, les code ajoutés automatiquement doivent être commentés pour faire apparaître quant on parle à Python
-
-
-    --> pasresr docs: [[input]] / [[output]]
-
-        + /about_path.py
-               > spec
-               > parent
-               > kind
-               > pattern
-
-    --> ./aboutmeta/amdata.py
 
 
 > ---------------------------- <
@@ -149,11 +136,6 @@ if __name__ == "__main__":
 
 > ---------------------------- <
 
-auto-doc
-un fichir yaml associe un fichier, un identifiant (cf ID -START et ID - END) et une xtraction de code : pour cas ou extraction partielle, on passe via des regexs
-
-> ---------------------------- <
-
 unit tests avec validation des msg des exceptions!
 
 with pytest.raises(TypeError) as e:
@@ -168,7 +150,7 @@ print("Message d'erreur capturé :", e.value)
 
 > ---------------------------- <
 
-cbutils doit devenit pytils + texutils ... on le pemt sur pypi et du coup on vire des etmplates de monorepo qui deviennent minimaliset et utilisables via copier car maj des utils faite via pypi
+cbutils doit devenit pyutils + texutils ... on le pemt sur pypi et du coup on vire des etmplates de monorepo qui deviennent minimaliset et utilisables via copier car maj des utils faite via pypi
 
 +
 
@@ -288,8 +270,6 @@ doc + API
      --> vendre cote sûr car on ne lit que des strings pour le fichier YAML
 
      --> flavour dyna : ajouter unexemple mais indiquer que ceci doit se limiter à des testes locaux car le mieux est d'etoffer aboutmeta
-
-
 
 
 > ---------------------------- <
