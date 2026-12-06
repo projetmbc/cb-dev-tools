@@ -7,7 +7,7 @@ To access a `Python` property, you must use one of the following special keys.
 
   * `_attr` accesses attributes by name.
 
-  * `_dict` lets you test `Python` dictionaries by providing a list of `YAML` dictionaries with `_key` and `_val` keys.
+  <!-- * `_dict` lets you test `Python` dictionaries by providing a list of `YAML` dictionaries with `_key` and `_val` keys. -->
 
   * `_list` tests an entire `Python` list of values.
 

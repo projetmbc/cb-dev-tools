@@ -307,20 +307,12 @@ for folder, contribs in get_accepted_paths(
         ]:
             _(unit_test_data)
 
-        untested = ''
-
         if (contrib_test_data / MANDATORY_FILE).is_file():
-            content = (contrib_test_data / MANDATORY_FILE).read_text()
-            content = content.strip()
+            untested = (contrib_test_data / MANDATORY_FILE).read_text()
+            untested = untested.strip()
 
-            untested = f'''
-# MANDATORY UNTESTED DATA
-{content}
-
----
-
-# TESTED DATA
-            '''.strip()
+        else:
+            untested = 'null'
 
         for yfile in sorted(
             contrib_test_data.glob('*.yaml')
@@ -331,7 +323,12 @@ for folder, contribs in get_accepted_paths(
             validate_test_file(yfile)
 
             content = f'''
+# MANDATORY UNTESTED DATA
 {untested}
+
+---
+
+# TESTED DATA
 {yfile.read_text()}
             '''.strip() + '\n'
 

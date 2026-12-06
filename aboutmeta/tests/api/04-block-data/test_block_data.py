@@ -2,10 +2,20 @@
 
 # Needed extra imports.
 
-from aboutmeta.core.errors import *
-from aboutmeta.amdata      import *
+from aboutmeta.core.temp_dirtree import temp_dirtree
+
+from aboutmeta.amdata import *
 
 import pytest
+
+import re
+
+from yaml import (
+    safe_dump,
+    safe_load_all,
+)
+
+from benedict import benedict
 
 
 # --------------- #
@@ -16,65 +26,216 @@ THIS_DIR          = Path(__file__).parent
 CONTRIB_TESTS_DIR = THIS_DIR / 'contribs'
 
 
+PATTERN_YAML_ELT = re.compile(r'^_elt-(?P<nat>\d+)$')
+
+
+for n in [
+    'attr',
+    'str',
+    'list',
+]:
+    globals()[
+        f"TAG_{n.upper()}_TESTED"
+    ] = f'_{n}'
+
+
+# ----------- #
+# -- TOOLS -- #
+# ----------- #
+
+def validate_one_val(
+    pydata: object,
+    specs : dict
+):
+    print('---')
+    print(f'{pydata = }')
+    print()
+    print(f'{specs=}')
+
+    for what, subspecs in specs.items():
+# YAML list element.
+        match = PATTERN_YAML_ELT.match(what)
+
+        if match:
+            i = int(match.group('nat')) - 1
+
+            validate_one_val(
+                pydata = pydata[i],
+                specs  = subspecs,
+            )
+
+            continue
+
+# Testing string value.
+        if what == TAG_STR_TESTED:
+            assert str(pydata) == subspecs
+
+            continue
+
+# Testing list value.
+        if what == TAG_LIST_TESTED:
+            for pdt, spcs in zip(
+                pydata,
+                specs[TAG_LIST_TESTED]
+            ):
+                validate_one_val(
+                    pydata = pdt,
+                    specs  = spcs
+                )
+
+            continue
+
+# Accessing attributes.
+        if what == TAG_ATTR_TESTED:
+            for attrname in subspecs:
+                validate_one_val(
+                    pydata = getattr(pydata, attrname),
+                    specs  = subspecs[attrname],
+                )
+
+            continue
+
+# Something wrong.
+        raise KeyError(
+            f'[validate_one_val] {what = !r} not implemented'
+        )
+
+
+def validate_keypath(
+    keypath: list[str],
+    pydata : object,
+    tests  : dict
+):
+# We have not a dict.
+    if not isinstance(pydata, benedict):
+        validate_one_val(
+            pydata = pydata,
+            specs  = tests
+        )
+
+# We have not a sub dict.
+    elif not isinstance(pydata[keypath], benedict):
+        validate_one_val(
+            pydata = pydata[keypath],
+            specs  = tests[keypath]
+        )
+
+# We have a dict.
+    else:
+        for k, v in pydata[keypath].items():
+            if k[0] == '_':
+                validate_one_val(
+                    pydata = pydata[keypath],
+                    specs  = tests[keypath]
+                )
+
+
+            else:
+                keypath.append(k)
+
+                validate_keypath(
+                    keypath = keypath,
+                    pydata  = pydata,
+                    tests   = tests
+                )
+
+                keypath.pop(k)
+
+
+def validate(
+    flavour: str,
+    data   : list | dict,
+    tests  : dict,
+    parse  : bool = True
+):
+# We will work with keypaths.
+    tests = benedict(tests)
+
+# Let's parse the data.
+    with temp_dirtree('- about.yaml') as tmpdir:
+        with open(
+            f'{tmpdir}/about.yaml',
+            mode     = 'w',
+            encoding = 'utf-8'
+        ) as f:
+            safe_dump(
+                data          = {flavour: data},
+                stream        = f,
+                allow_unicode = True,
+                sort_keys     = False,
+            )
+
+            amdata = AMData(
+                flavour = [flavour],
+                parent  = tmpdir,
+            )
+
+            amdata.build()
+
+            data_parsed = amdata.data[flavour]
+
+# Check values after parsing.
+    for key in tests:
+# Keypath.
+        if key[0] != '_':
+            validate_keypath(
+                keypath = [key],
+                pydata  = data_parsed,
+                tests   = tests
+            )
+
+# No keypath.
+        else:
+            validate_one_val(
+                pydata = data_parsed,
+                specs  = tests,
+            )
+
+
 # ------------------ #
 # -- GOOD PARSING -- #
 # ------------------ #
+
+LIST_TYPE = 'list'
+DICT_TYPE = 'dict'
 
 def test_yaml_data_parsing() -> None:
     for tdir in sorted(CONTRIB_TESTS_DIR.glob('*')):
         if not tdir.is_dir():
             continue
 
-        print(tdir.name)
-
         for tfile in sorted(tdir.glob('*.yaml')):
-            print(tfile.name)
+            print(f'\n\n### {tfile.parent.name}/{tfile.name} ###\n')
+# Let's normalize the data tested.
+            mandatory, data, tests = list(
+                safe_load_all(tfile.read_text())
+            )
 
+            if type(data) == list:
+                data_type = LIST_TYPE
 
+            elif type(data) == dict:
+                data_type = DICT_TYPE
 
+            else:
+                TYPE_BUG
+
+            if not mandatory is None:
+                if data_type == LIST_TYPE:
+                    data = mandatory + data
+
+                elif data_type == DICT_TYPE:
+                    data = mandatory | data
+
+            if data_type == DICT_TYPE:
+                data = benedict(data)
+
+# Let's do the tests.
+            validate(
+                flavour = tdir.name,
+                data    = data,
+                tests   = tests
+            )
 
 
 test_yaml_data_parsing()
-
-
-
-
-# exit()
-
-
-# --------------------- #
-# -- GOOD STRUCTURES -- #
-# --------------------- #
-
-def test_yaml_structure_OK() -> None:
-    for bname in ALL_BLOCKS:
-        contrib_tests = CONTRIB_TESTS_DIR / bname / TAG_OK
-
-        for one_about in contrib_tests.glob(GLOB_ABOUT_SEARCH):
-            amdata = AMData.new_instance(
-                flavour = [bname],
-                parent  = one_about.parent,
-            )
-
-            amdata.build(no_parsing = True)
-
-
-# -------------------- #
-# -- BAD STRUCTURES -- #
-# -------------------- #
-
-def test_yaml_structure_KO() -> None:
-    for bname in ALL_BLOCKS:
-        contrib_tests = CONTRIB_TESTS_DIR / bname / TAG_KO
-
-        for one_about in contrib_tests.glob(GLOB_ABOUT_SEARCH):
-            amdata = AMData.new_instance(
-                flavour = [bname],
-                parent  = one_about.parent,
-            )
-
-            with pytest.raises((
-                KeyPathError,
-                ValueError
-            )):
-                amdata.build(no_parsing = True)

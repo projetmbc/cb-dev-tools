@@ -451,7 +451,7 @@ class AMData:
 #         ''False'' value (this allows you to quickly validate a
 #         \yaml structure)."
 #
-#     :return: the data parsed into a dictionary which mimics the
+#     :action: the data parsed into a dictionary which mimics the
 #         \yaml file.
 #
 #     :see: self._recu_build
@@ -460,7 +460,7 @@ class AMData:
         self,
         tolerant  : bool = True,
         no_parsing: bool = False,
-    ) -> benedict:
+    ) -> None:
         self._no_parsing = no_parsing
 
 # Data operations (e.g., write, normalize, ...) require the full

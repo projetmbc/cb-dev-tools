@@ -14,10 +14,10 @@ langs:
   doc:
     _attr:
       std_id:
-        _str: en-GB
+        _str: en-US
 
       territory:
-        _str: Great Britain
+        _str: United States
 
   manual:
     _attr:

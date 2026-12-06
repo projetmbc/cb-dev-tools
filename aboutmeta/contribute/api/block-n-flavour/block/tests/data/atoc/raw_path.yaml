@@ -3,4 +3,8 @@
 ---
 
 _elt-1:
-  _str: ./unit/tests/this.yaml
+  _attr:
+    kind:
+      _str: raw
+    pattern:
+      _str: ./unit/tests/this.yaml

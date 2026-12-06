@@ -6,14 +6,18 @@ desc: ...
 # TESTED DATA
 contribs:
   - Mr
-  - No
+  - 'No'
   - Body
 
 ---
 
 contribs:
   _elt-1:
-    _str: Mr
+    _attr:
+      spec:
+        _str: Mr
 
   _elt-3:
-    _str: Body
+    _attr:
+      spec:
+        _str: Body
