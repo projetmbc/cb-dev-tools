@@ -57,18 +57,18 @@ if __name__ == "__main__":
 
 # -- Legal spec -- #
     @settings(deadline = None) # Cf coverage tests.
-    def test_legal_url() -> None:
+    def test_web_legal_url() -> None:
         get_text_from('https://httpbin.org/robots.txt')
 
-    test_legal_url()
+    test_web_legal_url()
 
 # -- 404 HTTP error -- #
     @settings(deadline = None) # Cf coverage tests.
-    def test_404_HTTP_error() -> None:
+    def test_web_404_HTTP_error() -> None:
         with pytest.raises(FileNotFoundError) as e:
             get_text_from('https://httpbin.org/robos.txt')
 
-    test_404_HTTP_error()
+    test_web_404_HTTP_error()
 
 # -- None 404 HTTP error -- #
     @settings(deadline = None) # Cf coverage tests.
@@ -77,11 +77,11 @@ if __name__ == "__main__":
             'https://bidon.org/non.txt',
         ]),
     )
-    def test_none_404_HTTP_error(url: str) -> None:
+    def test_web_none_404_HTTP_error(url: str) -> None:
         with pytest.raises(RuntimeError) as e:
             get_text_from(url)
 
-    test_none_404_HTTP_error()
+    test_web_none_404_HTTP_error()
 
 # dev:
     print('LOCAL TESTS DONE..')

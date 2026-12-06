@@ -295,7 +295,7 @@ if __name__ == '__main__':
             ),
         ]),
     )
-    def test_extract_legal_spec_right_enclosed(full_data) -> None:
+    def test_group_extract_legal_spec_right_enclosed(full_data) -> None:
         content, wanted_tuple, delims = full_data
 
         assert extract_group(
@@ -304,7 +304,7 @@ if __name__ == '__main__':
             context = "LEGAL SPEC DATA ON LEFT",
         ) == wanted_tuple
 
-    test_extract_legal_spec_right_enclosed()
+    test_group_extract_legal_spec_right_enclosed()
 
 # -- Extract groups - Legal spec (data on right) -- #
     @given(
@@ -331,7 +331,7 @@ if __name__ == '__main__':
             ),
         ]),
     )
-    def test_extract_legal_spec_right_enclosed(full_data) -> None:
+    def test_group_extract_legal_spec_right_enclosed(full_data) -> None:
         content, wanted_tuple, delims = full_data
 
         assert extract_group(
@@ -341,7 +341,7 @@ if __name__ == '__main__':
             right_enclosed = False
         ) == wanted_tuple
 
-    test_extract_legal_spec_right_enclosed()
+    test_group_extract_legal_spec_right_enclosed()
 
 # -- Extract groups - Illegal delims -- #
     @given(
@@ -352,7 +352,7 @@ if __name__ == '__main__':
             ['[', ']', ']'],
         ]),
     )
-    def test_extract_illegal_delims(delims) -> None:
+    def test_group_extract_illegal_delims(delims) -> None:
         with pytest.raises(ValueError) as e:
             extract_group(
             content = 'We have [data]',
@@ -360,7 +360,7 @@ if __name__ == '__main__':
             context = "ILLEGAL DELIMS"
         )
 
-    test_extract_illegal_delims()
+    test_group_extract_illegal_delims()
 
 # -- Extract groups - Delims misused -- #
     @given(
@@ -379,7 +379,7 @@ if __name__ == '__main__':
             ),
         ]),
     )
-    def test_extract_delims_misused(full_data) -> None:
+    def test_group_extract_delims_misused(full_data) -> None:
         content, delims = full_data
 
         with pytest.raises(ParsingError) as e:
@@ -389,7 +389,7 @@ if __name__ == '__main__':
                 context = "BAD DELIMS"
             )
 
-    test_extract_delims_misused()
+    test_group_extract_delims_misused()
 
 # -- Gather groups - Legal specs -- #
     @given(
@@ -406,7 +406,7 @@ if __name__ == '__main__':
             ),
         ]),
     )
-    def test_gather_legal_specs(full_data) -> None:
+    def test_group_gather_legal_specs(full_data) -> None:
         groups, delims, content = full_data
 
         assert gather_groups(
@@ -414,7 +414,7 @@ if __name__ == '__main__':
             delims = delims,
         ) == content
 
-    test_gather_legal_specs()
+    test_group_gather_legal_specs()
 
 # -- Gather groups - Illegal specs -- #
     @given(
@@ -429,7 +429,7 @@ if __name__ == '__main__':
             ),
         ]),
     )
-    def test_gather_illegal_specs(full_data) -> None:
+    def test_group_gather_illegal_specs(full_data) -> None:
         groups, delims = full_data
 
         with pytest.raises(ValueError) as e:
@@ -438,7 +438,7 @@ if __name__ == '__main__':
                 delims = delims,
             )
 
-    test_gather_illegal_specs()
+    test_group_gather_illegal_specs()
 
 # dev:
     print('LOCAL TESTS DONE..')

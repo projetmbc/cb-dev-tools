@@ -60,7 +60,7 @@ if __name__ == "__main__":
             (2  , (float, int)),
         ]),
     )
-    def test_legal_type(full_data) -> None:
+    def test_validate_legal_type(full_data) -> None:
         val, _type = full_data
 
         validate_type(
@@ -69,7 +69,7 @@ if __name__ == "__main__":
             expected_types = _type,
         )
 
-    test_legal_type()
+    test_validate_legal_type()
 
 # -- Illegal type -- #
     @given(
@@ -78,7 +78,7 @@ if __name__ == "__main__":
             (2, float),
         ]),
     )
-    def test_illegal_type(full_data) -> None:
+    def test_validate_illegal_type(full_data) -> None:
         val, _type = full_data
 
         with pytest.raises(TypeError) as e:
@@ -88,7 +88,7 @@ if __name__ == "__main__":
                 expected_types = _type,
             )
 
-    test_illegal_type()
+    test_validate_illegal_type()
 
 # -- Bad use -- #
     @given(
@@ -97,7 +97,7 @@ if __name__ == "__main__":
             (str, '2'),
         ]),
     )
-    def test_bad_use(full_data) -> None:
+    def test_validate_bad_use(full_data) -> None:
         val, _type = full_data
 
         with pytest.raises(TypeError) as e:
@@ -107,7 +107,7 @@ if __name__ == "__main__":
                 expected_types = _type,
             )
 
-    test_bad_use()
+    test_validate_bad_use()
 
 # dev:
     print('LOCAL TESTS DONE..')

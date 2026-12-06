@@ -155,7 +155,7 @@ if __name__ == '__main__':
         ).map(" ".join),
         rnd = st.randoms(),
     )
-    def test_no_space_around_legal_spec(
+    def test_spacing_no_space_around_legal_spec(
         sentence: str,
         rnd     : Random
     ) -> None:
@@ -174,7 +174,7 @@ if __name__ == '__main__':
             part = part,
         ) == sentence
 
-    test_no_space_around_legal_spec()
+    test_spacing_no_space_around_legal_spec()
 
 # -- Single spaces - Legal spec -- #
     @given(
@@ -189,7 +189,7 @@ if __name__ == '__main__':
         ).map(" ".join),
         rnd = st.randoms(),
     )
-    def test_single_spaces_legal_spec(
+    def test_spacing_single_spaces_legal_spec(
         sentence: str,
         rnd     : Random
     ) -> None:
@@ -202,7 +202,7 @@ if __name__ == '__main__':
 
         assert single_spaces(rnd_sentence) == sentence
 
-    test_single_spaces_legal_spec()
+    test_spacing_single_spaces_legal_spec()
 
 # dev:
     print('LOCAL TESTS DONE..')
