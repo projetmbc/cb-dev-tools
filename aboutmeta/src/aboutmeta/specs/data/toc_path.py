@@ -4,11 +4,10 @@
 # 'aboutmeta/contribute/api/data/code/toc_path.py'
 
 
-from typing import Literal
-
-from collections.abc import (
+from typing import (
     Callable,
     Iterator,
+    Literal,
 )
 
 import fnmatch

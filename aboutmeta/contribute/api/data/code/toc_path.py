@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 
-from typing import Literal
-
-from collections.abc import (
+from typing import (
     Callable,
     Iterator,
+    Literal,
 )
 
 import fnmatch

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from collections.abc import (
+from typing import (
     Iterator,
     Callable,
 )
@@ -23,10 +23,10 @@ from yaml import (
 # -- ONLY FINAL STRING VALUES -- #
 # ------------------------------ #
 
-class SafeStrLoader(__SafeLoader):
+class YAMLSafeStrLoader(__SafeLoader):
     ...
 
-SafeStrLoader.yaml_implicit_resolvers = dict()
+YAMLSafeStrLoader.yaml_implicit_resolvers = dict()
 
 
 ###
@@ -42,7 +42,7 @@ yaml_str_load: Callable[
     object
 ] = lambda content: __load(
     content,
-    Loader = SafeStrLoader
+    Loader = YAMLSafeStrLoader
 )
 
 
@@ -60,7 +60,7 @@ yaml_str_load_all: Callable[
     Iterator[object]
 ] = lambda content: __load_all(
     content,
-    Loader = SafeStrLoader
+    Loader = YAMLSafeStrLoader
 )
 
 

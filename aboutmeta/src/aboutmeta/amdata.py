@@ -7,12 +7,13 @@ from copy    import deepcopy
 from pathlib import Path
 
 from benedict import benedict
-from yaml     import safe_load
 
 from aboutmeta.core.constants.api_tags      import *
 from aboutmeta.core.constants.internal_tags import *
 
 from aboutmeta.core.errors import *
+
+from aboutmeta.core.yaml_safe import yaml_str_load
 
 from aboutmeta.specs.flavour.__ALL_FLAVOURS__ import *
 
@@ -468,7 +469,7 @@ class AMData:
         self._full_data_keypaths = []
 
 # Retrieving data from the YAML file.
-        self._yaml_raw_data = safe_load(
+        self._yaml_raw_data = yaml_str_load(
             self.yaml_file.read_text()
         )
 
