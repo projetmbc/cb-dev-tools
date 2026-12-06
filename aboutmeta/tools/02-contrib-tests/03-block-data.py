@@ -9,9 +9,33 @@ from cbutils.logconf  import *
 from cbutils.contrib  import *
 from cbutils.pathplus import *
 
-from yaml import safe_load_all
+from yaml import (
+    safe_dump,
+    load_all as yaml_load_all,
+    SafeLoader,
+)
 
 from benedict import benedict
+
+
+# -------------------- #
+# -- VERY SAFE YAML -- #
+# -------------------- #
+
+class SafeStrLoader(SafeLoader):
+    pass
+
+KEEP_TAGS = {
+    "tag:yaml.org,2002:null",
+    "tag:yaml.org,2002:bool",
+}
+
+for first_char, resolvers in list(SafeStrLoader.yaml_implicit_resolvers.items()):
+    SafeStrLoader.yaml_implicit_resolvers[first_char] = [
+        (tag, regexp)
+        for tag, regexp in resolvers
+        if tag in KEEP_TAGS
+    ]
 
 
 # ------------------ #
@@ -71,7 +95,10 @@ def validate_test_file(yfile: Path) -> None:
     )
 
     data_tests = list(
-        safe_load_all(yfile.read_text())
+        yaml_load_all(
+            yfile.read_text(),
+            Loader = SafeStrLoader
+        )
     )
 
 # Two docs required.

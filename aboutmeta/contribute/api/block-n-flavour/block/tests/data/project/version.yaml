@@ -7,7 +7,7 @@ version:
 
   _attr:
     major:
-      _str: '1'
+      _str: 1
 
     prerelease:
       _str: beta.4

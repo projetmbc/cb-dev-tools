@@ -5,6 +5,12 @@ aboutmeta - TODO
 
 > ---------------------------- <
 
+
+amdtata : safe load à ajouter (cf les tests unitaires)
+
+
+> ---------------------------- <
+
 --------
 :update:
 --------

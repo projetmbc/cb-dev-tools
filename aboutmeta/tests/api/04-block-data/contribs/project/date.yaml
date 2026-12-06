@@ -4,17 +4,17 @@ desc: ...
 ---
 
 # TESTED DATA
-date: '2026-11-24'
+date: 2026-11-24
 
 ---
 
 date:
   _attr:
     year:
-      _str: '2026'
+      _str: 2026
 
     month:
-      _str: '11'
+      _str: 11
 
     day:
-      _str: '24'
+      _str: 24
