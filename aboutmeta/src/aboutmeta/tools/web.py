@@ -26,14 +26,13 @@ def get_text_from(url: str) -> str:
 
         elif response.status_code == 404:
             raise FileNotFoundError(
-                f"404 error. "
-                f"See URL:\n{url}"
+                f"404 error. See URL: {url}"
             )
 
         else:
             raise RuntimeError(
                 f"HTTP error {response.status_code}. "
-                f"See URL:\n{url}"
+                f"See URL: {url}"
             )
 
     except requests.exceptions.RequestException as e:

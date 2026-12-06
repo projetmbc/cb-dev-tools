@@ -117,7 +117,7 @@ class Person(DataManager):
             content       = titles[-1].strip(),
             delims        = DELIMS_PARTICLE,
             context       = 'surname',
-            enclosed_on_right = False
+            right_enclosed = False
         )
 
 # We can update the ''spec'' attribute.

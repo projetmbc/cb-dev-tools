@@ -991,7 +991,7 @@ if __name__ == "__main__":
 
     projdir = Path(__file__).parent
 
-    while projdir.name != 'cbdev-tools':
+    while projdir.name != 'cb-dev-tools':
         projdir = projdir.parent
 
 # Only project.

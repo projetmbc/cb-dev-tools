@@ -18,9 +18,9 @@ from aboutmeta.core.errors import ParsingError
 #
 #     context: context of use (this text is for error messages).
 #
-#     enclosed_on_right: if the value is ''True'', the 'enclosed'
-#         data must be at the end of the text, otherwise it must be
-#         at the beginning (no data can be inside the text).
+#     right_enclosed: if the value is ''True'', the 'enclosed' data
+#         must be at the end of the text, otherwise it must be at
+#         the beginning (no data can be inside the text).
 #
 #     :return: pair of variables ''(remaining, data)'' where
 #         ''remaining'' is the text obtained after removing the
@@ -29,7 +29,8 @@ from aboutmeta.core.errors import ParsingError
 #
 #
 # tip::
-#     For single characters, you can directly pass a 2-length string.
+#     Single-character delimiters may be supplied as a two-character
+#     string.
 #
 #
 # Here is a terminal session without any error.
@@ -40,8 +41,8 @@ from aboutmeta.core.errors import ParsingError
 #     ('Nothing to extract', None)
 #     > extract_group('We have {  data }', '{}', 'OK.2')
 #     ('We have', 'data')
-#     > extract_group('{Data} before', '{}', 'OK.3', False)
-#     ('before', 'Data')
+#     > extract_group('{Data} and me after', '{}', 'OK.3', False)
+#     ('and me after', 'Data')
 #     > extract_group('We have {{data[--', ['{{', '[--'], 'OK.3')
 #     ('We have', 'data')
 #
@@ -75,7 +76,7 @@ def extract_group(
     content      : str,
     delims       : str | list[str],
     context      : str,
-    enclosed_on_right: bool = True
+    right_enclosed: bool = True
 ) -> tuple[str, str | None]:
 # Two delimiters?
     if len(delims) != 2:
@@ -108,7 +109,7 @@ def extract_group(
             )
 
 # Good use of delimiters?
-    if enclosed_on_right:
+    if right_enclosed:
         extrem_start = len(content) - len(closer)
         extrem_end   = len(content)
         extrem_char  = closer
@@ -154,8 +155,8 @@ def extract_group(
 #     delims: texts indicating 'framing' characters.
 #         @ len(groups) = len(delims)
 #
-#     :return: text obtained by joining the enclosed texts with
-#         spaces.
+#     :return: text obtained by joining the enclosed non-empty
+#         strings with single spaces
 #
 #
 # Here is a terminal session.
@@ -251,19 +252,19 @@ if __name__ == '__main__':
 
         content       = 'We have {{data[--'
         delims        = ['{{', '[--']
-        enclosed_on_right = True
+        right_enclosed = True
 
         content       = '{{Data[-- before'
         delims        = ['{{', '[--']
-        enclosed_on_right = False
+        right_enclosed = False
 
         print(f'{content      = }')
         print(f'{delims       = }')
-        print(f'{enclosed_on_right = }')
+        print(f'{right_enclosed = }')
 
         print()
         print(
-            f'extract_group: {extract_group(content, delims, "DEBUGGING", enclosed_on_right)}'
+            f'extract_group: {extract_group(content, delims, "DEBUGGING", right_enclosed)}'
         )
 
         print('---')
@@ -294,7 +295,7 @@ if __name__ == '__main__':
             ),
         ]),
     )
-    def test_extract_legal_spec_enclosed_on_right(full_data) -> None:
+    def test_extract_legal_spec_right_enclosed(full_data) -> None:
         content, wanted_tuple, delims = full_data
 
         assert extract_group(
@@ -303,7 +304,7 @@ if __name__ == '__main__':
             context = "LEGAL SPEC DATA ON LEFT",
         ) == wanted_tuple
 
-    test_extract_legal_spec_enclosed_on_right()
+    test_extract_legal_spec_right_enclosed()
 
 # -- Extract groups - Legal spec (data on right) -- #
     @given(
@@ -330,17 +331,17 @@ if __name__ == '__main__':
             ),
         ]),
     )
-    def test_extract_legal_spec_enclosed_on_right(full_data) -> None:
+    def test_extract_legal_spec_right_enclosed(full_data) -> None:
         content, wanted_tuple, delims = full_data
 
         assert extract_group(
             content      = content,
             delims       = delims,
             context      = "LEGAL SPEC DATA ON RIGHT",
-            enclosed_on_right = False
+            right_enclosed = False
         ) == wanted_tuple
 
-    test_extract_legal_spec_enclosed_on_right()
+    test_extract_legal_spec_right_enclosed()
 
 # -- Extract groups - Illegal delims -- #
     @given(

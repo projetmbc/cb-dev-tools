@@ -3,39 +3,19 @@
 from pathlib import Path
 import              sys
 
-sys.path.append(str(Path(__file__).parent.parent))
+_TOOLS_DIR = Path(__file__).parent.parent
+
+sys.path.append(str(_TOOLS_DIR))
 
 from cbutils.logconf  import *
 from cbutils.contrib  import *
 from cbutils.pathplus import *
 
-from yaml import (
-    safe_dump,
-    load_all as yaml_load_all,
-    SafeLoader,
-)
+sys.path.append(str(_TOOLS_DIR.parent / 'src'))
+
+from aboutmeta.core.yaml_safe import yaml_str_load_all
 
 from benedict import benedict
-
-
-# -------------------- #
-# -- VERY SAFE YAML -- #
-# -------------------- #
-
-class SafeStrLoader(SafeLoader):
-    pass
-
-KEEP_TAGS = {
-    "tag:yaml.org,2002:null",
-    "tag:yaml.org,2002:bool",
-}
-
-for first_char, resolvers in list(SafeStrLoader.yaml_implicit_resolvers.items()):
-    SafeStrLoader.yaml_implicit_resolvers[first_char] = [
-        (tag, regexp)
-        for tag, regexp in resolvers
-        if tag in KEEP_TAGS
-    ]
 
 
 # ------------------ #
@@ -85,7 +65,6 @@ KEYVAL = {'_key', '_val'}
 # -- VALIDATION -- #
 # ---------------- #
 
-
 def validate_test_file(yfile: Path) -> None:
     file_id = f'{yfile.parent.name}/{yfile.name}'
     file_id = f'{file_id!r}'
@@ -95,10 +74,7 @@ def validate_test_file(yfile: Path) -> None:
     )
 
     data_tests = list(
-        yaml_load_all(
-            yfile.read_text(),
-            Loader = SafeStrLoader
-        )
+        yaml_str_load_all(yfile.read_text())
     )
 
 # Two docs required.

@@ -19,8 +19,8 @@
 #
 # pyterm::
 #     > from aboutmeta.tools.spacing import no_space_around
-#     > no_space_around('A -B  -  C  D-   G', '-')
-#     'A-B-C  D-G'
+#     > no_space_around('A -B  -  C    D-   G', '-')
+#     'A-B-C    D-G'
 #     > no_space_around(' -  ABC   - ', '-')
 #     '-ABC-'
 #     > no_space_around('  A   B    C  ', ' ')

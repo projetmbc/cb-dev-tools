@@ -14,13 +14,13 @@ from aboutmeta.core.log_conf import *
 ###
 # prototype::
 #     log_levels: ''logging'' level names
-#         @ log_levels in [
+#         @ set(log_levels) <= set(
 #             'info',
 #             'warning',
 #             'critical',
 #             'error',
 #             'debug',
-#         ]
+#         )
 #
 #     :return: class decorator function used to inject logging
 #         methods into a class.
@@ -77,9 +77,6 @@ def add_log_methods(*log_levels: str) -> callable:
 #         issues.
 #
 #     :action: :see: add_log_methods[return]
-#
-#     :see: self.new_error,
-#           self.new_exception
 ###
 @add_log_methods(
     'info',
@@ -131,6 +128,30 @@ class DataPB:
 
 ###
 # prototype::
+#     data: data.
+#
+#     error_msg: error message.
+#
+#     prefix: optional prefix to add before ''error_msg''.
+#
+#     :action: print an error logging message and store it in
+#         the attribute ''data_cls._errors_found''.
+#         The message is made by added ''prefix'', if not empty,
+#         and ''data'' before ''error_msg''.
+###
+    def _error_printed_stored(
+        self,
+        data     : object,
+        error_msg: str,
+        prefix   : str = '',
+    ):
+        msg = f"{prefix}'{data}': {error_msg}"
+
+        self.error(msg)
+        self.data_cls._errors_found.append(msg)
+
+###
+# prototype::
 #     data: :see: self._error_printed_stored
 #
 #     error_msg: :see: self._error_printed_stored
@@ -176,30 +197,6 @@ class DataPB:
 
 ###
 # prototype::
-#     data: data.
-#
-#     error_msg: error message.
-#
-#     prefix: optional prefix to add before ''error_msg''.
-#
-#     :action: print an error logging message and store it in
-#         the attribute ''data_cls._errors_found''.
-#         The message is made by added ''prefix'', if not empty,
-#         and ''data'' before ''error_msg''.
-###
-    def _error_printed_stored(
-        self,
-        data     : object,
-        error_msg: str,
-        prefix   : str = '',
-    ):
-        msg = f"{prefix}'{data}': {error_msg}"
-
-        self.error(msg)
-        self.data_cls._errors_found.append(msg)
-
-###
-# prototype::
 #     data: data to check.
 #
 #     :action: display one text stating that data is being
@@ -218,6 +215,31 @@ class DataPB:
 ###
     def no_check(self):
         self.info('Nothing to check.')
+
+###
+# prototype::
+#     data: data that has been tested to be validated.
+#
+#     is_validated: boolean indicating validation or rejection
+#         of the tested data.
+#
+#     :action: display text indicating rejection or validation
+#         of the data.
+###
+    def _conclusion(
+        self,
+        data        : object,
+        is_validated: bool,
+    ):
+        if is_validated:
+            status, desc = 'OK', 'validated'
+            method       = self.info
+
+        else:
+            status, desc = 'KO', 'rejected'
+            method       = self.warning
+
+        method(f"{status}: '{data}' {desc}.")
 
 ###
 # prototype::
@@ -253,31 +275,6 @@ class DataPB:
             is_validated = True,
         )
 
-###
-# prototype::
-#     data: data that has been tested to be validated.
-#
-#     is_validated: boolean indicating validation or rejection
-#         of the tested data.
-#
-#     :action: display text indicating rejection or validation
-#         of the data.
-###
-    def _conclusion(
-        self,
-        data        : object,
-        is_validated: bool,
-    ):
-        if is_validated:
-            status, desc = 'OK', 'validated'
-            method       = self.info
-
-        else:
-            status, desc = 'KO', 'rejected'
-            method       = self.warning
-
-        method(f"{status}\n'{data}' {desc}.")
-
 
 # ---------------------------- #
 # -- DATA MANAGER INTERFACE -- #
@@ -287,7 +284,8 @@ class DataPB:
 # note::
 #     All ''DataManager'' instances always have the ''data_pb''
 #     \cls \attr that must be used for validation process
-#     communications.
+#     communications. The rest of the implementation is left to
+#     the developer's discretion, within reason.
 ###
 class DataManager:
 
@@ -317,7 +315,7 @@ if __name__ == '__main__':
     THIS_DIR       = Path(__file__).parent
     TOOLS_DATA_DIR = THIS_DIR
 
-    while(TOOLS_DATA_DIR.name != 'cbdev-tools'):
+    while(TOOLS_DATA_DIR.name != 'cb-dev-tools'):
         TOOLS_DATA_DIR = TOOLS_DATA_DIR.parent
 
     TOOLS_DATA_DIR = TOOLS_DATA_DIR / 'aboutmeta' / 'tools' / 'data' / 'svg'

@@ -17,8 +17,8 @@ type DirTree = list[str | dict[str, DirTree]]
 #     dirview: dirview using \yaml syntax (see below).
 #
 #     :action: creation of a temporary folder containing dummy
-#         files and folders that follow the dirview \spec.
-#         The temporary folder is deleted upon exiting the context
+#         files and folders that follow the dirview \spec. The
+#         temporary folder is deleted upon exiting the context
 #         manager invoked using ''with temp_dirtree(dirview) as
 #         d: ...''.
 #
@@ -97,12 +97,10 @@ def temp_dirtree(dirview: str) -> Path:
 # -- NO TEST -- #
 # ------------- #
 
-# Unit tests cannot be implemented here; the correct operation
-# is validated by analyzing the contents of a requested temporary
-# directory.
+# Unit tests cannot be implemented here; proper behavior is verified
+# by manually inspecting the contents of a temporary directory.
 
 if __name__ == "__main__":
-# dev:
     mydirview = """
 - readme.md
 - script-10.py
@@ -118,6 +116,5 @@ if __name__ == "__main__":
         print(mydirview)
         print()
         print(folder)
-
-        input('Type ENTER.')
-# :dev
+        print()
+        input('Press ENTER once you have finished checking.')
