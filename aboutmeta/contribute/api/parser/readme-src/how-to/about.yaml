@@ -2,6 +2,6 @@ atoc:
   - parser.md
   - writer.md
   - post-prod.md
-  - ../../../../readme-dev-common/python/how-to/add-tools.md
-  - ../../../../readme-dev-common/python/comments/title.md
+  - ../../../../readme-src-dev-common/python/how-to/add-tools.md
+  - ../../../../readme-src-dev-common/python/comments/title.md
   - comments/

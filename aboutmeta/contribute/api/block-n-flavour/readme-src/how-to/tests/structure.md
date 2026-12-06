@@ -10,7 +10,7 @@ The test files are located in two directories associated with a dedicated block,
   * `tests/structure/<block-name>/ko` contains `YAML` files with an invalid structure.
 
 
-> ***IMPORTANT.*** *You can use `...` as a placeholder for values. They are not checked at this level.*
+> ***CAUTION.*** *For all valid key paths, the contents are never parsed. For example, if the `version` key expects a number-like data, the validation tests will not flag a potential use of `version: invalid: 4` in a test file.*
 
 
-> ***CAUTION.*** *For all valid key paths, the contents are never parsed. For example, if the `version` key expects a number-like data, the validation tests will not flag a potential use of `version: invalid: 4` in a test file."*
+> ***IMPORTANT.*** *You can use `...` as a placeholder for values because they are not checked at this level.*

@@ -31,8 +31,8 @@ PATTERN_YAML_ELT = re.compile(r'^_elt-(?P<nat>\d+)$')
 
 for n in [
     'attr',
-    'str',
     'list',
+    'str',
 ]:
     globals()[
         f"TAG_{n.upper()}_TESTED"

@@ -1,7 +1,7 @@
 atoc:
   - template.md
   - tnsdoc.md
-  - ../../../../../readme-dev-common/python/comments/imports.md
+  - ../../../../../readme-src-dev-common/python/comments/imports.md
   - tools.md
-  - ../../../../../readme-dev-common/python/comments/tools/warning.md
-  - ../../../../../readme-dev-common/python/comments/tests/
+  - ../../../../../readme-src-dev-common/python/comments/tools/warning.md
+  - ../../../../../readme-src-dev-common/python/comments/tests/
