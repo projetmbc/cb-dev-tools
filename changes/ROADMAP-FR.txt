@@ -7,4 +7,15 @@ cb-dev-tools (monorepo) - ROADMAP
 PROCHAINES ÉTAPES
 -----------------
 
-    + cbutils - devient un projet : lui trouver un nom
+    + cbutils - devient un projet
+
+        --> [c]'est [b]ien [utiles:utils]
+            [c]hristophe [b]al [util]itie[s]
+
+        --> strcuture modulaire claire comme cela un codeur non laetxien pourra impoter ce qu'il veut
+
+        --> tester sur aboutmeta
+
+    + multimd
+
+        --> on garde car utile pour tout le monde

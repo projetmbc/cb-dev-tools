@@ -5,9 +5,21 @@ aboutmeta - TODO
 
 > ---------------------------- <
 
+amdata : reprendre le code en version humaine via une classe mere car solution IA torud et inutile icic !
+
+
+> ---------------------------- <
+
 auto-doc
 
     --> un fichir yaml associe un fichier, un identifiant (cf ID -START et ID - END) et une xtraction de code : pour cas ou extraction partielle, on passe via des regexs
+
+
+> ---------------------------- <
+
+fichier python
+
+    ---> tnsdoc de chaque fichier qui presente le contenu de ce fichier; une vue globale ou courte peu importe
 
 
 > ---------------------------- <
